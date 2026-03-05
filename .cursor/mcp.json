@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vibe-learning": {
+      "command": "npx",
+      "args": ["tsx", "mcp/src/index.ts"],
+      "cwd": "/Users/dtoth/Documents/vibe-coding-day",
+      "env": {
+        "WEB_APP_URL": "http://localhost:5173"
+      }
+    }
+  }
+}

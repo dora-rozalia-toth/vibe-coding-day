@@ -1,0 +1,20 @@
+{
+  "name": "vibe-coding-day",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["server", "mcp", "client", "shared"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "dev:mcp": "npm run dev --workspace=mcp",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=client",
+    "db": "sqlite3 -column -header data/app.sqlite",
+    "db:sessions": "sqlite3 -column -header data/app.sqlite 'SELECT id, json_extract(payload,\"$.repo_name\") AS repo, status, final_level, created_at FROM sessions ORDER BY created_at DESC'",
+    "db:questions": "sqlite3 -column -header data/app.sqlite 'SELECT id, session_id, difficulty, substr(question,1,60)||\"...\" AS question FROM questions ORDER BY session_id, pool_index'",
+    "db:answers": "sqlite3 -column -header data/app.sqlite 'SELECT a.session_id, a.question_number, a.difficulty, a.is_correct, a.answered_at FROM answers a ORDER BY a.answered_at DESC LIMIT 20'"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
